@@ -1,0 +1,424 @@
+/* =========================================================
+   HEALTHSCREENAI - SHARED THEME
+   Import this ONCE in main.jsx, before App.css / HealthInfo.css
+   ========================================================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.1);
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* offsets the sticky navbar when jumping to #anchors */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.07), transparent 35%),
+    var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   APP SHELL
+   Navbar + page content + Footer all live inside this.
+   Navbar/Footer are full-bleed; only the middle content
+   gets side padding, via .page / .health-info-container.
+   ========================================================= */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* pushes footer down even on short pages */
+.app-shell > .page,
+.app-shell > .health-info-page {
+  flex: 1;
+}
+
+/* =========================================================
+   NAVBAR (shared across both pages)
+   ========================================================= */
+
+.health-navbar {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* dropdown must escape the flex row and sit under the bar */
+.navbar-mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.health-logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.8px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.health-logo:hover {
+  color: var(--primary);
+}
+
+/* right-side nav links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navbar-caret {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.navbar-caret.open {
+  transform: rotate(180deg);
+}
+
+.navbar-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1100;
+  animation: dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-dropdown-item {
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar-dropdown-item:hover {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.navbar-link {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar-link:hover {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.navbar-link.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* hamburger menu button (mobile / dropdown trigger) */
+.menu-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #dbe3e8;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.menu-button:hover {
+  background: #eff6ff;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
+}
+
+.menu-button span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  background: #1f2937;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.menu-button:hover span {
+  background: var(--primary);
+}
+
+/* mobile dropdown panel */
+.navbar-mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-mobile-menu.open {
+  display: flex;
+}
+
+.navbar-mobile-menu .navbar-link {
+  width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .menu-button {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   FOOTER (shared across both pages)
+   ========================================================= */
+
+.health-footer {
+  width: 100%;
+  background: #111827;
+  color: #ffffff;
+  border-top: 1px solid #1f2937;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 32px 45px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  gap: 50px;
+  box-sizing: border-box;
+}
+
+.footer-brand h2 {
+  margin: 0 0 15px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.footer-brand p {
+  max-width: 330px;
+  margin: 0 0 18px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-disclaimer {
+  display: block;
+  max-width: 340px;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer-column h3 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-column p {
+  margin: 0 0 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-column button {
+  display: block;
+  padding: 0;
+  margin: 0 0 12px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.footer-column button:hover {
+  color: #5eead4;
+}
+
+.review {
+  margin-bottom: 16px;
+}
+
+.stars {
+  color: #fbbf24;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.review p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  border-top: 1px solid #263244;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1000px) {
+  .footer-container {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 700px) {
+  .health-navbar {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .health-logo {
+    font-size: 22px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    padding: 42px 22px 32px;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    padding: 16px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+}

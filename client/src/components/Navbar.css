@@ -1,0 +1,58 @@
+.main-navbar {
+  width: 100%;
+  height: 76px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-size: 30px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.8px;
+}
+
+.menu-button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.menu-button:hover {
+  background: #f3f4f6;
+}
+
+.menu-button span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #111827;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  .main-navbar {
+    height: 68px;
+    padding: 0 18px;
+  }
+
+  .navbar-brand {
+    font-size: 24px;
+  }
+}
